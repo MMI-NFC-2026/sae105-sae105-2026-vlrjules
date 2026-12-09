@@ -26,3 +26,4 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 | 09/12| je lui est demande de me trouve les lien de mes typo et qu'il les mettent en wo2ff dans le vscode | il a donné les typo et appliquer les typo |
 | 09/12 | je lui est donner un outil de convertion de jpeg a webp et j'ai demander de les telecharger et je l'ai est mise moi meme dans vs | les images en webp
 | 09/12 | foncer la bordure à 3:1 et la mettre à jour dans Figma | la couleur `#8a8478` calculée pour passer 3:1 sur les deux fonds, la variable mise à jour dans le CSS et dans Figma | |
+| 09/12 | J’ai demandé à l’IA comment bien nommer mes classes dans mon fichier HTML pour les utiliser dans mon fichier CSS.
