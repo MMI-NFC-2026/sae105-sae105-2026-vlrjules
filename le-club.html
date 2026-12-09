@@ -41,57 +41,64 @@
     </nav>
   </header>
 
-  <main>
-      <nav aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li aria-current="page">Le club</li>
-        </ol>
-      </nav>
+  <main class="contenu">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <ol class="fil-ariane__liste" role="list">
+        <li><a href="index.html">Accueil</a></li>
+        <li aria-current="page">Le club</li>
+      </ol>
+    </nav>
 
-    <h1>Le club</h1>
-    <p>Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
+    <div class="intro">
+      <h1 class="titre-1">Le club</h1>
+      <p class="chapo">Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
+    </div>
 
-    <!-- Vidéo : Une sortie sur les crêtes — 1 min 30, sous-titrée (à trouver sur Pexels, recherche : « hiking group mountain ridge ») -->
+    <figure class="video">
+      <video class="video__lecteur" controls preload="metadata" width="640" height="360" aria-describedby="video-legende">
+        <source src="medias/sortie-cretes.mp4" type="video/mp4">
+        <track kind="captions" src="medias/sortie-cretes.vtt" srclang="fr" label="Français" default>
+      </video>
+      <figcaption class="video__legende" id="video-legende">Une sortie sur les crêtes, sous-titrée. La vidéo n’a pas de son.</figcaption>
+    </figure>
 
-    <section>
-      <h2>Notre histoire</h2>
+    <section class="bloc">
+      <h2 class="titre-2">Notre histoire</h2>
       <p>Le club est né d’un groupe de collègues de l’usine qui marchaient le dimanche matin sur le Lomont. Ils ont balisé leurs premiers sentiers avec des pots de peinture achetés en commun.</p>
       <p>Aujourd’hui, douze animateurs bénévoles encadrent les sorties, le club entretient 40 km de sentiers balisés et organise chaque été une semaine de randonnée en montagne.</p>
-      <figure>
-        <blockquote>
-          <p>« On ne vient pas pour aller vite. On vient pour arriver ensemble. »</p>
+      <figure class="citation">
+        <blockquote class="citation__texte">
+          <p>« On ne vient pas pour aller vite. On vient pour arriver ensemble. »</p>
         </blockquote>
-        <figcaption>— Pierre Jacquot, animateur depuis 1995</figcaption>
+        <figcaption class="citation__auteur">— Pierre Jacquot, animateur depuis 1995</figcaption>
       </figure>
     </section>
 
-    <section>
-      <h2>L’équipe</h2>
-      <ul>
-        <li>
-          <h3>Fatou Diallo</h3>
-          <p>Présidente</p>
+    <section class="bloc">
+      <h2 class="titre-2">L’équipe</h2>
+      <ul class="equipe" role="list">
+        <li class="equipe__membre">
+          <h3 class="equipe__nom">Fatou Diallo</h3>
+          <p class="equipe__role">Présidente</p>
         </li>
-        <li>
-          <h3>Pierre Jacquot</h3>
-          <p>Animateur</p>
+        <li class="equipe__membre">
+          <h3 class="equipe__nom">Pierre Jacquot</h3>
+          <p class="equipe__role">Animateur</p>
         </li>
-        <li>
-          <h3>Romain Bobillier</h3>
-          <p>Responsable des sentiers</p>
+        <li class="equipe__membre">
+          <h3 class="equipe__nom">Romain Bobillier</h3>
+          <p class="equipe__role">Responsable des sentiers</p>
         </li>
       </ul>
     </section>
 
-    <section>
-      <h2>Nos partenaires</h2>
-      <!-- Logos à dessiner dans Figma, puis à exporter en SVG -->
-      <ul>
-        <li>Sports Montagne 25</li>
-        <li>Les Gîtes des Crêtes</li>
-        <li>Pharmacie de la Vallée</li>
-        <li>Office de tourisme du Lomont</li>
+    <section class="bloc">
+      <h2 class="titre-2">Nos partenaires</h2>
+      <ul class="partenaires" role="list">
+        <li class="partenaires__case"><img src="assets/logos/sports-montagne-25.svg" alt="" width="32" height="32" loading="lazy">Sports Montagne 25</li>
+        <li class="partenaires__case"><img src="assets/logos/gites-des-cretes.svg" alt="" width="32" height="32" loading="lazy">Les Gîtes des Crêtes</li>
+        <li class="partenaires__case"><img src="assets/logos/pharmacie-de-la-vallee.svg" alt="" width="32" height="32" loading="lazy">Pharmacie de la Vallée</li>
+        <li class="partenaires__case"><img src="assets/logos/office-tourisme-lomont.svg" alt="" width="32" height="32" loading="lazy">Office de tourisme du Lomont</li>
       </ul>
     </section>
   </main>

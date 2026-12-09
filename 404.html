@@ -41,22 +41,28 @@
     </nav>
   </header>
 
-  <main>
-    <p>Erreur 404</p>
-    <h1>Ce sentier ne mène nulle part</h1>
-    <p>La page que vous cherchez a changé d’adresse ou n’existe plus. Cherchez une sortie ci-dessous, ou repartez de l’accueil.</p>
+  <main class="contenu">
+    <div class="intro">
+      <p class="etiquette">Erreur 404</p>
+      <h1 class="titre-1">Ce sentier ne mène nulle part</h1>
+      <p class="chapo">La page que vous cherchez a changé d’adresse ou n’existe plus. Cherchez une sortie ci-dessous, ou repartez de l’accueil.</p>
+    </div>
 
-    <form action="sorties.html" method="get" role="search">
-      <label for="recherche">Rechercher une sortie ou une page</label>
-      <img src="assets/icons/recherche.svg" alt="" width="24" height="24">
-      <input id="recherche" name="q" type="search">
-      <button type="submit">
+    <form class="formulaire formulaire--serre" action="sorties.html" method="get" role="search">
+      <div class="champ">
+        <label class="champ__libelle" for="recherche">Rechercher une sortie ou une page</label>
+        <span class="champ__saisie">
+          <img class="champ__icone" src="assets/icons/recherche.svg" alt="" width="24" height="24">
+          <input class="saisie saisie--icone" id="recherche" name="q" type="search">
+        </span>
+      </div>
+      <button class="bouton" type="submit">
         Rechercher
         <img src="assets/icons/fleche-claire.svg" alt="" width="24" height="24">
       </button>
     </form>
 
-    <a href="index.html">
+    <a class="bouton bouton--contour bouton--ajuste" href="index.html">
       Retour à l’accueil
       <img src="assets/icons/fleche.svg" alt="" width="24" height="24">
     </a>
