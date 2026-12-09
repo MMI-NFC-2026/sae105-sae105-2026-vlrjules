@@ -10,13 +10,20 @@
 </head>
 <body>
 
-  <header>
-    <a href="index.html">
+  <header class="entete">
+    <a class="entete__logo" href="index.html">
       <img src="assets/icons/logo-boussole.svg" alt="" width="24" height="24">
       Les Semelles du Lomont
     </a>
-    <nav aria-label="Menu principal">
-      <ul>
+
+    <button class="entete__menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu">
+      <img src="assets/icons/menu.svg" alt="" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu">✕</button>
+      <ul class="menu__liste">
+        <li><a href="index.html">Accueil</a></li>
         <li><a href="sorties.html" aria-current="page">Les sorties</a></li>
         <li><a href="le-club.html">Le club</a></li>
         <li><a href="contact.html">Contact et adhésion</a></li>
@@ -117,27 +124,35 @@
     </section>
   </main>
 
-  <footer>
-    <p>
+  <footer class="pied">
+    <p class="pied__logo">
       <img src="assets/icons/logo-boussole-clair.svg" alt="" width="24" height="24">
       Les Semelles du Lomont
     </p>
-    <address>
-      <p>Club de randonnée</p>
+    <address class="pied__adresse">
+      <p><strong>Club de randonnée</strong></p>
       <p>Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
       <p>permanence le vendredi, 18 h – 20 h</p>
-      <p><img src="assets/icons/courriel.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a></p>
-      <p><img src="assets/icons/telephone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010044">03 53 01 00 44</a></p>
     </address>
-    <nav aria-label="Liens du pied de page">
-      <ul>
+    <ul class="pied__contacts" role="list">
+      <li>
+        <img src="assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li>
+        <img src="assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+    <nav aria-label="Pied de page">
+      <ul class="pied__liens" role="list">
         <li><a href="sorties.html">Les sorties</a></li>
         <li><a href="le-club.html">Le club</a></li>
         <li><a href="contact.html">Contact et adhésion</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
       </ul>
     </nav>
-    <p><small>© 2027 Les Semelles du Lomont — association loi 1901</small></p>
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
   </footer>
 
 </body>
