@@ -99,7 +99,7 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 
 h1, h2, h3 {
   font-family: var(--typo-famille-titres);
@@ -533,6 +533,87 @@ html:has(.menu:popover-open) { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: var(--espace-24);
+}
+
+.fiche__entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+.fiche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--rayon-2);
+  object-fit: cover;
+}
+.fiche__legende {
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--typo-taille-14);
+  line-height: var(--typo-interligne-petit);
+}
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-40);
+}
+.infos__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  border-radius: var(--rayon-2);
+  background-color: var(--couleur-fond-alternatif);
+  font-weight: 700;
+}
+.infos__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+.infos__terme {
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--typo-taille-14);
+  line-height: var(--typo-interligne-surtitre);
+  letter-spacing: var(--typo-approche-surtitre);
+  text-transform: uppercase;
+}
+
+.fiche__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+.fiche__section--serree { gap: var(--espace-8); }
+
+.coches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+.coches__element {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+.coches__element img { flex-shrink: 0; }
+
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-8);
+}
+.galerie__image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--rayon-2);
+  object-fit: cover;
 }
 
 .pied {

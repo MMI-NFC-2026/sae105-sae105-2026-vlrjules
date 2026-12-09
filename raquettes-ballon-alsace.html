@@ -41,84 +41,97 @@
     </nav>
   </header>
 
-  <main>
-      <nav aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="sorties.html">Les sorties</a></li>
-          <li aria-current="page">Raquettes au Ballon d’Alsace</li>
-        </ol>
-      </nav>
+  <main class="contenu">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <ol class="fil-ariane__liste" role="list">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="sorties.html">Les sorties</a></li>
+        <li aria-current="page">Raquettes au Ballon d’Alsace</li>
+      </ol>
+    </nav>
 
-    <p>Moyen</p>
-    <h1>Raquettes au Ballon d’Alsace</h1>
-    <p>La dernière sortie en raquettes de la saison, au départ du col, dans la forêt puis sur les sommets enneigés. Les raquettes sont prêtées par le club.</p>
+    <div class="fiche__entete">
+      <p class="etiquette">Moyen</p>
+      <h1 class="titre-1">Raquettes au Ballon d’Alsace</h1>
+      <p class="chapo">La dernière sortie en raquettes de la saison, au départ du col, dans la forêt puis sur les sommets enneigés. Les raquettes sont prêtées par le club.</p>
+    </div>
 
-    <figure>
-      <img src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853">
-      <figcaption>Sur les hauteurs du Ballon, après la forêt.</figcaption>
+    <figure class="fiche__figure">
+      <img class="fiche__image" src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853">
+      <figcaption class="fiche__legende">Sur les hauteurs du Ballon, après la forêt.</figcaption>
     </figure>
 
-    <section aria-labelledby="titre-infos">
-      <h2 id="titre-infos">Infos pratiques</h2>
-      <dl>
-        <div>
-          <dt>Date</dt>
-          <dd><time datetime="2027-03-14T08:30">dimanche 14 mars 2027, départ 8 h 30</time></dd>
+    <section class="infos" aria-labelledby="titre-infos">
+      <h2 class="visuellement-cache" id="titre-infos">Infos pratiques</h2>
+      <dl class="infos__liste">
+        <div class="infos__ligne">
+          <dt class="infos__terme">Date</dt>
+          <dd class="infos__valeur"><time datetime="2027-03-14T08:30">dimanche 14 mars 2027, départ 8 h 30</time></dd>
         </div>
-        <div>
-          <dt>Distance</dt>
-          <dd>9 km</dd>
+        <div class="infos__ligne">
+          <dt class="infos__terme">Distance</dt>
+          <dd class="infos__valeur">9 km</dd>
         </div>
-        <div>
-          <dt>Dénivelé</dt>
-          <dd>350 m</dd>
+        <div class="infos__ligne">
+          <dt class="infos__terme">Dénivelé</dt>
+          <dd class="infos__valeur">350 m</dd>
         </div>
-        <div>
-          <dt>Durée</dt>
-          <dd>4 h</dd>
+        <div class="infos__ligne">
+          <dt class="infos__terme">Durée</dt>
+          <dd class="infos__valeur">4 h</dd>
         </div>
-        <div>
-          <dt>Niveau</dt>
-          <dd>moyen : une première expérience en raquettes est la bienvenue</dd>
+        <div class="infos__ligne">
+          <dt class="infos__terme">Niveau</dt>
+          <dd class="infos__valeur">moyen : une première expérience en raquettes est la bienvenue</dd>
         </div>
       </dl>
-      <a href="contact.html">S’inscrire à cette sortie</a>
+      <a class="bouton" href="contact.html">
+        S’inscrire à cette sortie
+        <img src="assets/icons/fleche-claire.svg" alt="" width="24" height="24">
+      </a>
     </section>
 
-    <section>
-      <h2>Le parcours</h2>
-      <ul>
-        <li>Covoiturage depuis Pont-de-Roide, une heure de route</li>
-        <li>Départ du col, échauffement sur le plat</li>
-        <li>Montée en forêt jusqu’aux sommets dégagés</li>
-        <li>Boucle au sommet si la météo le permet</li>
+    <section class="fiche__section">
+      <h2 class="titre-2">Le parcours</h2>
+      <ul class="coches" role="list">
+        <li class="coches__element"><img src="assets/icons/coche.svg" alt="" width="24" height="24">Covoiturage depuis Pont-de-Roide, une heure de route</li>
+        <li class="coches__element"><img src="assets/icons/coche.svg" alt="" width="24" height="24">Départ du col, échauffement sur le plat</li>
+        <li class="coches__element"><img src="assets/icons/coche.svg" alt="" width="24" height="24">Montée en forêt jusqu’aux sommets dégagés</li>
+        <li class="coches__element"><img src="assets/icons/coche.svg" alt="" width="24" height="24">Boucle au sommet si la météo le permet</li>
       </ul>
     </section>
 
-    <section>
-      <h2>À prévoir</h2>
-      <p>Des chaussures de randonnée imperméables, des guêtres si vous en avez, des gants, un bonnet et une boisson chaude. Si la neige manque ou si la météo est mauvaise, la sortie est annulée : vous êtes prévenu la veille.</p>
+    <section class="fiche__section fiche__section--serree">
+      <h2 class="titre-3">À prévoir</h2>
+      <p>Des chaussures de randonnée imperméables, des guêtres si vous en avez, des gants, un bonnet et une boisson chaude. Si la neige manque ou si la météo est mauvaise, la sortie est annulée : vous êtes prévenu la veille.</p>
     </section>
 
-    <section>
-      <h2>En images</h2>
-      <ul>
-        <li><img src="medias/fiche-2-galerie-1.webp" alt="Des traces de raquettes dans une forêt enneigée" width="304" height="304" loading="lazy"></li>
-        <li><img src="medias/fiche-2-galerie-2.webp" alt="Un thermos et des gants posés sur la neige" width="304" height="304" loading="lazy"></li>
+    <section class="fiche__section">
+      <h2 class="titre-2">En images</h2>
+      <ul class="galerie" role="list">
+        <li><img class="galerie__image" src="medias/fiche-2-galerie-1.webp" alt="Des traces de raquettes dans une forêt enneigée" width="304" height="304" loading="lazy"></li>
+        <li><img class="galerie__image" src="medias/fiche-2-galerie-2.webp" alt="Un thermos et des gants posés sur la neige" width="304" height="304" loading="lazy"></li>
       </ul>
     </section>
 
-    <section>
-      <h2>Une autre sortie ?</h2>
-      <ul>
+    <section class="fiche__section">
+      <h2 class="titre-2">Une autre sortie ?</h2>
+      <ul class="resultats__liste" role="list">
         <li>
-          <article>
-            <img src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424" loading="lazy">
-            <p>Moyen</p>
-            <h3><a href="cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
-            <p><time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time></p>
-            <p>14 km · 520 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Moyen</p>
+              <h3 class="titre-4"><a class="carte__lien" href="cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                14 km · 520 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
       </ul>
