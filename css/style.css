@@ -31,7 +31,7 @@
   --couleur-texte-secondaire: #57534c;
   --couleur-accent: #8e1b1b;
   --couleur-accent-clair: #f0dcd6;
-  --couleur-bordure: #d6d0c4;
+  --couleur-bordure: #8a8478;
   --couleur-separateur-sur-sombre: #f5ede333;
 
   --typo-famille-titres: "Newsreader", Georgia, serif;
@@ -105,13 +105,14 @@ h1, h2, h3 {
   font-family: var(--typo-famille-titres);
   text-wrap: balance;
   hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 a { color: inherit; text-underline-offset: 0.2em; }
 
 :focus-visible {
   outline: var(--trait-epais) solid var(--couleur-accent);
-  outline-offset: 3px;
+  outline-offset: var(--espace-4);
 }
 
 ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
@@ -181,11 +182,10 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   font-weight: 700;
   line-height: var(--typo-interligne-bouton);
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color var(--duree), border-color var(--duree), color var(--duree);
+  transition: background-color var(--duree), border-color var(--duree), color var(--duree), transform var(--duree-mouvement);
 }
 .bouton:hover { background-color: var(--couleur-texte); border-color: var(--couleur-texte); }
-.bouton:active { transform: translateY(1px); }
+.bouton:active { transform: translateY(var(--trait-fin)); }
 
 .bouton--contour {
   align-self: stretch;
@@ -200,7 +200,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 64px;
+  min-height: var(--espace-64);
   padding-block: 0;
   padding-inline: var(--gouttiere) max(var(--espace-12), (100% - var(--largeur-contenu)) / 2 - var(--espace-12));
   border-bottom: var(--trait-fin) solid var(--couleur-bordure);
@@ -245,7 +245,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   color: var(--couleur-texte);
 
   opacity: 0;
-  transition: opacity var(--duree-mouvement), display var(--duree-mouvement) allow-discrete, overlay var(--duree-mouvement) allow-discrete;
+  transition: opacity var(--duree), display var(--duree) allow-discrete, overlay var(--duree) allow-discrete;
 }
 
 .menu:popover-open { opacity: 1; }
@@ -255,7 +255,33 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 html:has(.menu:popover-open) { overflow: hidden; }
 
-.menu__fermer { margin-left: auto; }
+.menu__fermer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-4);
+  margin-left: auto;
+}
+
+.menu__barre {
+  display: block;
+  width: var(--espace-16);
+  height: var(--trait-epais);
+  border-radius: var(--trait-epais);
+  background-color: currentColor;
+  transition: transform var(--duree-mouvement), opacity var(--duree);
+}
+.menu:popover-open .menu__barre:nth-child(1) {
+  transform: translateY(calc(var(--espace-4) + var(--trait-epais))) rotate(45deg);
+}
+.menu:popover-open .menu__barre:nth-child(2) { opacity: 0; }
+.menu:popover-open .menu__barre:nth-child(3) {
+  transform: translateY(calc(-1 * (var(--espace-4) + var(--trait-epais)))) rotate(-45deg);
+}
+@starting-style {
+  .menu:popover-open .menu__barre { transform: none; opacity: 1; }
+}
 
 .menu__liste {
   display: flex;
@@ -415,7 +441,6 @@ html:has(.menu:popover-open) { overflow: hidden; }
   font-weight: 600;
   line-height: var(--typo-interligne-titre-3);
   letter-spacing: var(--typo-approche-titre-3);
-  white-space: nowrap;
 }
 .pied__adresse {
   display: flex;
@@ -454,13 +479,21 @@ html:has(.menu:popover-open) { overflow: hidden; }
 
 .entete__menu,
 .menu__fermer,
-.bouton-carrousel { transition: background-color var(--duree); }
+.bouton-carrousel { transition: background-color var(--duree), transform var(--duree-mouvement); }
 .entete__menu:hover,
 .menu__fermer:hover,
 .bouton-carrousel:hover { background-color: var(--couleur-fond-alternatif); }
 .entete__menu:active,
 .menu__fermer:active,
-.bouton-carrousel:active { transform: translateY(1px); }
+.bouton-carrousel:active { transform: translateY(var(--trait-fin)); }
+
+.menu__liste a:hover { text-decoration: underline; }
+a:active { text-decoration-thickness: var(--trait-epais); }
+
+@media (min-width: 22.5em) {
+  .bouton,
+  .pied__logo { white-space: nowrap; }
+}
 
 .visuellement-cache {
   position: absolute;
