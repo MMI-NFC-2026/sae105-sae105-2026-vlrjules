@@ -41,92 +41,151 @@
     </nav>
   </header>
 
-  <main>
-      <nav aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li aria-current="page">Les sorties</li>
-        </ol>
-      </nav>
+  <main class="contenu">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <ol class="fil-ariane__liste" role="list">
+        <li><a href="index.html">Accueil</a></li>
+        <li aria-current="page">Les sorties</li>
+      </ol>
+    </nav>
 
-    <h1>Les sorties du printemps</h1>
-    <p>Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
+    <h1 class="titre-1">Les sorties du printemps</h1>
+    <p class="chapo">Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
 
-    <form>
-      <fieldset>
-        <legend>Filtrer les sorties</legend>
-        <label for="filtre-niveau">Niveau</label>
-        <select id="filtre-niveau" name="niveau">
-          <option value="">Tous</option>
-          <option value="facile">Facile</option>
-          <option value="moyen">Moyen</option>
-          <option value="sportif">Sportif</option>
-        </select>
-        <label for="filtre-mois">Mois</label>
-        <select id="filtre-mois" name="mois">
-          <option value="2027-03">Mars 2027</option>
-          <option value="2027-04">Avril 2027</option>
-          <option value="2027-05">Mai 2027</option>
-        </select>
-        <button type="submit">Filtrer</button>
+    <form class="filtres">
+      <fieldset class="filtres__groupe">
+        <legend class="filtres__titre titre-4">Filtrer les sorties</legend>
+        <div class="champ">
+          <label class="champ__libelle" for="filtre-niveau">Niveau</label>
+          <span class="champ__saisie">
+            <select id="filtre-niveau" name="niveau">
+              <option value="">Tous</option>
+              <option value="facile">Facile</option>
+              <option value="moyen">Moyen</option>
+              <option value="sportif">Sportif</option>
+            </select>
+          </span>
+        </div>
+        <div class="champ">
+          <label class="champ__libelle" for="filtre-mois">Mois</label>
+          <span class="champ__saisie">
+            <select id="filtre-mois" name="mois">
+              <option value="2027-03">Mars 2027</option>
+              <option value="2027-04">Avril 2027</option>
+              <option value="2027-05">Mai 2027</option>
+            </select>
+          </span>
+        </div>
+        <button class="bouton" type="submit">
+          Filtrer
+          <img src="assets/icons/fleche-claire.svg" alt="" width="24" height="24">
+        </button>
       </fieldset>
     </form>
 
-    <section>
-      <h2>6 sorties ce printemps</h2>
-      <ul>
+    <section class="resultats">
+      <h2 class="resultats__titre">6 sorties ce printemps</h2>
+      <ul class="resultats__liste" role="list">
         <li>
-          <article>
-            <img src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424">
-            <p>Moyen</p>
-            <h3><a href="cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
-            <p><time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time></p>
-            <p>14 km · 520 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424">
+            <div class="carte__contenu">
+              <p class="etiquette">Moyen</p>
+              <h3 class="titre-4"><a class="carte__lien" href="cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                14 km · 520 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
         <li>
-          <article>
-            <img src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853" loading="lazy">
-            <p>Moyen</p>
-            <h3><a href="raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
-            <p><time datetime="2027-03-14T08:30">Dim. 14 mars · 8 h 30</time></p>
-            <p>9 km · 350 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Moyen</p>
+              <h3 class="titre-4"><a class="carte__lien" href="raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-03-14T08:30">Dim. 14 mars · 8 h 30</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                9 km · 350 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
         <li>
-          <article>
-            <img src="medias/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="640" height="427" loading="lazy">
-            <p>Facile</p>
-            <h3>Le tour des étangs</h3>
-            <p><time datetime="2027-04-10T14:00">Sam. 10 avr. · 14 h</time></p>
-            <p>7 km · 80 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="640" height="427" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Facile</p>
+              <h3 class="titre-4">Le tour des étangs</h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-04-10T14:00">Sam. 10 avr. · 14 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                7 km · 80 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
         <li>
-          <article>
-            <img src="medias/item-4-le-belvedere-de-la-roche.webp" alt="Un randonneur au sommet d’un rocher" width="640" height="960" loading="lazy">
-            <p>Sportif</p>
-            <h3>Le belvédère de la Roche</h3>
-            <p><time datetime="2027-04-25T08:00">Dim. 25 avr. · 8 h</time></p>
-            <p>19 km · 900 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-4-le-belvedere-de-la-roche.webp" alt="Un randonneur au sommet d’un rocher" width="640" height="960" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Sportif</p>
+              <h3 class="titre-4">Le belvédère de la Roche</h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-04-25T08:00">Dim. 25 avr. · 8 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                19 km · 900 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
         <li>
-          <article>
-            <img src="medias/item-5-balade-nocturne.webp" alt="Des lampes frontales dans une forêt, la nuit" width="640" height="311" loading="lazy">
-            <p>Facile</p>
-            <h3>Balade nocturne aux flambeaux</h3>
-            <p><time datetime="2027-05-07T21:00">Ven. 7 mai · 21 h</time></p>
-            <p>5 km · 60 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-5-balade-nocturne.webp" alt="Des lampes frontales dans une forêt, la nuit" width="640" height="311" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Facile</p>
+              <h3 class="titre-4">Balade nocturne aux flambeaux</h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-05-07T21:00">Ven. 7 mai · 21 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                5 km · 60 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
         <li>
-          <article>
-            <img src="medias/item-6-les-gorges-du-doubs.webp" alt="Une rivière encaissée entre des falaises" width="640" height="427" loading="lazy">
-            <p>Sportif</p>
-            <h3>Les gorges du Doubs</h3>
-            <p><time datetime="2027-05-23T08:00">Dim. 23 mai · 8 h</time></p>
-            <p>17 km · 750 m de dénivelé</p>
+          <article class="carte">
+            <img class="carte__image" src="medias/item-6-les-gorges-du-doubs.webp" alt="Une rivière encaissée entre des falaises" width="640" height="427" loading="lazy">
+            <div class="carte__contenu">
+              <p class="etiquette">Sportif</p>
+              <h3 class="titre-4">Les gorges du Doubs</h3>
+              <p class="carte__info">
+                <img src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+                <time datetime="2027-05-23T08:00">Dim. 23 mai · 8 h</time>
+              </p>
+              <p class="carte__info">
+                <img src="assets/icons/denivele.svg" alt="" width="16" height="16">
+                17 km · 750 m de dénivelé
+              </p>
+            </div>
           </article>
         </li>
       </ul>

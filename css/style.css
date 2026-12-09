@@ -110,6 +110,8 @@ h1, h2, h3 {
 
 a { color: inherit; text-underline-offset: 0.2em; }
 
+button, select { font: inherit; }
+
 :focus-visible {
   outline: var(--trait-epais) solid var(--couleur-accent);
   outline-offset: var(--espace-4);
@@ -447,6 +449,91 @@ html:has(.menu:popover-open) { overflow: hidden; }
 }
 
 .adhesion { gap: var(--espace-16); }
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-40);
+  padding: var(--espace-16) var(--gouttiere) var(--espace-64);
+}
+
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--typo-taille-14);
+  line-height: var(--typo-interligne-petit);
+}
+.fil-ariane__liste li + li::before {
+  content: "/";
+  padding-inline: var(--espace-8);
+}
+
+.filtres {
+  padding: var(--espace-24);
+  border-radius: var(--rayon-2);
+  background-color: var(--couleur-fond-alternatif);
+}
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.filtres__titre {
+  margin-bottom: var(--espace-16);
+  padding: 0;
+  font-family: var(--typo-famille-titres);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+.champ__libelle { font-weight: 700; }
+.champ__saisie { position: relative; }
+.champ__saisie::after {
+  content: "▾";
+  position: absolute;
+  top: 50%;
+  right: var(--espace-16);
+  color: var(--couleur-texte-secondaire);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.champ__saisie select {
+  width: 100%;
+  min-height: var(--cible);
+  padding: 0 var(--espace-40) 0 var(--espace-16);
+  border: var(--trait-fin) solid var(--couleur-texte-secondaire);
+  border-radius: var(--rayon-2);
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  appearance: none;
+  cursor: pointer;
+}
+.champ__saisie select:hover { border-color: var(--couleur-texte); }
+
+.resultats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+.resultats__titre {
+  font-family: var(--typo-famille-texte);
+  font-size: var(--typo-taille-18);
+  font-weight: 700;
+  line-height: var(--typo-interligne-texte);
+}
+.resultats__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
 
 .pied {
   display: flex;
