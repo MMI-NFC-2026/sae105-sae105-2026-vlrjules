@@ -363,8 +363,22 @@ html:has(.menu:popover-open) { overflow: hidden; }
 
 .carrousel {
   display: flex;
-  flex-direction: column;
-  gap: var(--espace-24);
+  gap: var(--espace-16);
+  padding-bottom: var(--espace-8);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.carrousel__element {
+  display: flex;
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+.carrousel__element .carte { flex: 1; }
+
+@media (min-width: 48em) {
+  .carrousel__element { flex-basis: 45%; }
 }
 .carte {
   position: relative;

@@ -9,6 +9,7 @@
   <link rel="preload" href="assets/fonts/newsreader-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/icons/logo-boussole.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/carrousel.js" defer></script>
 </head>
 <body>
 
@@ -60,8 +61,8 @@
       <h2 class="titre-2" id="titre-sorties">Les prochaines sorties</h2>
       <p>Chaque sortie est encadrée par un animateur diplômé. Inscription obligatoire, au plus tard le vendredi.</p>
 
-      <ul class="carrousel" role="list">
-        <li>
+      <ul class="carrousel" id="carrousel-sorties" role="list" tabindex="0" aria-labelledby="titre-sorties">
+        <li class="carrousel__element">
           <article class="carte">
             <img class="carte__image" src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424" loading="lazy">
             <div class="carte__contenu">
@@ -78,7 +79,7 @@
             </div>
           </article>
         </li>
-        <li>
+        <li class="carrousel__element">
           <article class="carte">
             <img class="carte__image" src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853" loading="lazy">
             <div class="carte__contenu">
@@ -95,7 +96,7 @@
             </div>
           </article>
         </li>
-        <li>
+        <li class="carrousel__element">
           <article class="carte">
             <img class="carte__image" src="medias/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="640" height="427" loading="lazy">
             <div class="carte__contenu">
@@ -114,11 +115,11 @@
         </li>
       </ul>
 
-      <div class="carrousel__commandes">
-        <button class="bouton-carrousel bouton-carrousel--precedent" type="button" aria-label="Sortie précédente">
+      <div class="carrousel__commandes" hidden>
+        <button class="bouton-carrousel bouton-carrousel--precedent" type="button" aria-controls="carrousel-sorties" aria-label="Sortie précédente">
           <img src="assets/icons/fleche.svg" alt="" width="24" height="24">
         </button>
-        <button class="bouton-carrousel" type="button" aria-label="Sortie suivante">
+        <button class="bouton-carrousel bouton-carrousel--suivant" type="button" aria-controls="carrousel-sorties" aria-label="Sortie suivante">
           <img src="assets/icons/fleche.svg" alt="" width="24" height="24">
         </button>
       </div>

@@ -5,6 +5,9 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 ## La maquette
 
 - 09/12 : j'ai changé la variable `Couleurs/bordure` de la charte de `#d6d0c4` à `#8a8478`, dans Figma et dans le CSS (`--couleur-bordure`). L'ancienne bordure n'avait que 1,4:1 de contraste sur le fond ; la nouvelle a 3,44:1 sur le fond et 3,04:1 sur le fond beige. J'ai gardé le même gris chaud, juste plus foncé, et je n'ai pas ajouté de couleur.
+- 10/12 : sur l'accueil, les trois cartes des prochaines sorties étaient empilées. Je les ai rangées dans un cadre « carrousel » horizontal qui défile (débordement horizontal dans le prototype), avec des cartes de 265 px pour qu'on voie le début de la suivante, comme sur le site.
+- 10/12 : j'en ai ensuite fait un vrai carrousel de prototype : un composant « Carrousel des sorties » à 3 positions, où les flèches font glisser la rangée d'une carte (Smart Animate). Le flux « Accueil — carrousel » permet de le tester.
+- 10/12 : l'adresse du brief (12 rue des Forges, 25150 Pont-de-Roide-Vermondans) n'existe pas : la seule rue des Forges de ce code postal est à Bourguignon, et Google y plaçait le repère. Je garde l'adresse du brief dans le texte, mais le plan est centré sur Pont-de-Roide sans repère, pour ne pas montrer un faux emplacement.
 
 ## Le HTML
 
@@ -48,7 +51,12 @@ Typographie fine : lettrine, titres équilibrés, césure.
 
 ## Le JavaScript
 
-
+- Un seul script, `js/carrousel.js`, pour le carrousel des prochaines sorties de l'accueil. Je suis reparti de mon TP3 de R112 : les cartes défilent en CSS (`overflow-x: auto` et `scroll-snap-type: x mandatory`), et les deux boutons appellent `scrollBy()`.
+- Dans le TP, j'avais écrit le pas en dur (`260`). Ici, le script mesure la largeur d'une carte (`clientWidth`) et ajoute l'écart lu dans le CSS : le pas reste juste quelle que soit la taille de l'écran ou le zoom.
+- Sans JavaScript, le carrousel marche quand même au doigt ou à la molette. Les boutons ont donc `hidden` dans le HTML, et c'est le script qui les affiche : on ne montre pas des boutons qui ne feraient rien.
+- Accessibilité : la liste a `tabindex="0"` et le nom de son titre, pour qu'on puisse la faire défiler au clavier avec les flèches. Les boutons ont un `aria-label` et `aria-controls`. Avec `prefers-reduced-motion`, le défilement n'est plus animé.
+- Le script est chargé avec `defer`, seulement sur l'accueil.
+- Difficulté : mon premier test disait que le bouton « précédent » ne marchait pas. En fait, je lisais la position avant la fin du défilement doux ; en attendant la fin de l'animation, les deux boutons fonctionnent.
 
 ## L’IA
 |date| | ce que j'ai demandé | ce qu'il a donnée | ce que j'ai corriger |
