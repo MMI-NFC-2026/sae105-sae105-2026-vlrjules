@@ -52,6 +52,75 @@
     <h1 class="titre-1">Les sorties du printemps</h1>
     <p class="chapo">Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
 
+    <section class="bloc" aria-labelledby="titre-niveaux">
+      <h2 class="titre-2" id="titre-niveaux">Nos niveaux</h2>
+      <ul class="niveaux" role="list">
+        <li class="niveau">
+          <h3 class="etiquette niveau__nom">Facile</h3>
+          <dl class="niveau__infos">
+            <div class="infos__ligne">
+              <dt class="infos__terme">Distance</dt>
+              <dd class="niveau__chiffre">moins de 10&nbsp;km</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Dénivelé</dt>
+              <dd class="niveau__chiffre">moins de 200&nbsp;m</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Durée</dt>
+              <dd class="niveau__chiffre">2 à 3&nbsp;h</dd>
+            </div>
+            <div class="infos__ligne niveau__public">
+              <dt class="infos__terme">Public</dt>
+              <dd>Pour tout le monde, enfants compris.</dd>
+            </div>
+          </dl>
+        </li>
+        <li class="niveau">
+          <h3 class="etiquette niveau__nom">Moyen</h3>
+          <dl class="niveau__infos">
+            <div class="infos__ligne">
+              <dt class="infos__terme">Distance</dt>
+              <dd class="niveau__chiffre">jusqu’à 15&nbsp;km</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Dénivelé</dt>
+              <dd class="niveau__chiffre">jusqu’à 600&nbsp;m</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Durée</dt>
+              <dd class="niveau__chiffre">4 à 5&nbsp;h</dd>
+            </div>
+            <div class="infos__ligne niveau__public">
+              <dt class="infos__terme">Public</dt>
+              <dd>Pour qui marche régulièrement.</dd>
+            </div>
+          </dl>
+        </li>
+        <li class="niveau">
+          <h3 class="etiquette niveau__nom">Sportif</h3>
+          <dl class="niveau__infos">
+            <div class="infos__ligne">
+              <dt class="infos__terme">Distance</dt>
+              <dd class="niveau__chiffre">plus de 15&nbsp;km</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Dénivelé</dt>
+              <dd class="niveau__chiffre">ou plus de 600&nbsp;m</dd>
+            </div>
+            <div class="infos__ligne">
+              <dt class="infos__terme">Durée</dt>
+              <dd class="niveau__chiffre">6&nbsp;h et plus</dd>
+            </div>
+            <div class="infos__ligne niveau__public">
+              <dt class="infos__terme">Public</dt>
+              <dd>Pour randonneurs entraînés.</dd>
+            </div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+
     <form class="filtres">
       <fieldset class="filtres__groupe">
         <legend class="filtres__titre titre-4">Filtrer les sorties</legend>
@@ -88,7 +157,7 @@
       <ul class="resultats__liste" role="list">
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="640" height="424">
+            <img class="carte__image" src="medias/item-1-les-cretes-du-lomont.webp" srcset="medias/item-1-les-cretes-du-lomont.webp 640w, medias/item-1-les-cretes-du-lomont-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Une crête boisée, vue sur une vallée" width="640" height="424">
             <div class="carte__contenu">
               <p class="etiquette">Moyen</p>
               <h3 class="titre-4"><a class="carte__lien" href="cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
@@ -105,7 +174,7 @@
         </li>
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="640" height="853" loading="lazy">
+            <img class="carte__image" src="medias/item-2-raquettes.webp" srcset="medias/item-2-raquettes.webp 640w, medias/item-2-raquettes-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Des randonneurs en raquettes dans la neige" width="640" height="853" loading="lazy">
             <div class="carte__contenu">
               <p class="etiquette">Moyen</p>
               <h3 class="titre-4"><a class="carte__lien" href="raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
@@ -122,7 +191,7 @@
         </li>
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="640" height="427" loading="lazy">
+            <img class="carte__image" src="medias/item-3-le-tour-des-etangs.webp" srcset="medias/item-3-le-tour-des-etangs.webp 640w, medias/item-3-le-tour-des-etangs-1024.webp 1024w" sizes="calc(100vw - 48px)" alt="Un étang bordé d’arbres au printemps" width="640" height="427" loading="lazy">
             <div class="carte__contenu">
               <p class="etiquette">Facile</p>
               <h3 class="titre-4">Le tour des étangs</h3>
@@ -139,7 +208,7 @@
         </li>
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-4-le-belvedere-de-la-roche.webp" alt="Un randonneur au sommet d’un rocher" width="640" height="960" loading="lazy">
+            <img class="carte__image" src="medias/item-4-le-belvedere-de-la-roche.webp" srcset="medias/item-4-le-belvedere-de-la-roche.webp 640w, medias/item-4-le-belvedere-de-la-roche-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Un randonneur au sommet d’un rocher" width="640" height="960" loading="lazy">
             <div class="carte__contenu">
               <p class="etiquette">Sportif</p>
               <h3 class="titre-4">Le belvédère de la Roche</h3>
@@ -156,7 +225,7 @@
         </li>
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-5-balade-nocturne.webp" alt="Des lampes frontales dans une forêt, la nuit" width="640" height="311" loading="lazy">
+            <img class="carte__image" src="medias/item-5-balade-nocturne.webp" srcset="medias/item-5-balade-nocturne.webp 640w, medias/item-5-balade-nocturne-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Des lampes frontales dans une forêt, la nuit" width="640" height="311" loading="lazy">
             <div class="carte__contenu">
               <p class="etiquette">Facile</p>
               <h3 class="titre-4">Balade nocturne aux flambeaux</h3>
@@ -173,7 +242,7 @@
         </li>
         <li>
           <article class="carte">
-            <img class="carte__image" src="medias/item-6-les-gorges-du-doubs.webp" alt="Une rivière encaissée entre des falaises" width="640" height="427" loading="lazy">
+            <img class="carte__image" src="medias/item-6-les-gorges-du-doubs.webp" srcset="medias/item-6-les-gorges-du-doubs.webp 640w, medias/item-6-les-gorges-du-doubs-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Une rivière encaissée entre des falaises" width="640" height="427" loading="lazy">
             <div class="carte__contenu">
               <p class="etiquette">Sportif</p>
               <h3 class="titre-4">Les gorges du Doubs</h3>

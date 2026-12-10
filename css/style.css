@@ -74,7 +74,7 @@
 
   --cible: 48px;
 
-  --largeur-contenu: 40rem;
+  --largeur-contenu: 100%;
   --gouttiere: max(var(--espace-24), (100% - var(--largeur-contenu)) / 2);
 
   --duree: 0.2s;
@@ -217,6 +217,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .entete__logo {
   display: flex;
   align-items: center;
+  min-height: var(--cible);
   gap: var(--espace-8);
   font-family: var(--typo-famille-titres);
   font-size: var(--typo-taille-22);
@@ -669,6 +670,28 @@ html:has(.menu:popover-open) { overflow: hidden; }
 }
 .bloc--serre { gap: var(--espace-8); }
 
+.niveaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+.niveau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  border-radius: var(--rayon-2);
+  background-color: var(--couleur-fond-alternatif);
+}
+.niveau__nom { font-family: var(--typo-famille-texte); }
+.niveau__infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--espace-64) + var(--espace-8)), 1fr));
+  gap: var(--espace-16) var(--espace-8);
+}
+.niveau__chiffre { font-weight: 700; }
+.niveau__public { grid-column: 1 / -1; }
+
 .coches {
   display: flex;
   flex-direction: column;
@@ -816,7 +839,12 @@ html:has(.menu:popover-open) { overflow: hidden; }
 .pied__contacts {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-12);
+  gap: var(--espace-4);
+}
+.pied__contacts a {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
 }
 .pied__contacts li {
   display: flex;

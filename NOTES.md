@@ -9,6 +9,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - 10/12 : j'en ai ensuite fait un vrai carrousel de prototype : un composant « Carrousel des sorties » à 3 positions, où les flèches font glisser la rangée d'une carte (Smart Animate). Le flux « Accueil — carrousel » permet de le tester.
 - 10/12 : l'adresse du brief (12 rue des Forges, 25150 Pont-de-Roide-Vermondans) n'existe pas : la seule rue des Forges de ce code postal est à Bourguignon, et Google y plaçait le repère. Je garde l'adresse du brief dans le texte, mais le plan est centré sur Pont-de-Roide sans repère, pour ne pas montrer un faux emplacement.
 
+- 10/12 : demande du client (ticket #2) : expliquer les trois niveaux sur la page des sorties. J'ai d'abord fait un composant « Carte niveau » dans Figma (étiquette du niveau, distance, dénivelé et durée côte à côte, puis le public), placé dans un bloc « Nos niveaux » entre le chapô et les filtres. Les chiffres sont sur une ligne pour être lus d'un coup d'œil, comme le demande le client. J'ai mis des espaces insécables entre les nombres et les unités pour qu'un « m » ne se retrouve pas seul sur une ligne.
+
+- 10/12 : dans la maquette, l'écran sorties n'avait que 3 cartes alors que la page en a 6 (CONTENU.md). J'ai ajouté les 3 dernières (belvédère de la Roche, balade nocturne, gorges du Doubs) avec leurs photos.
+
 ## Le HTML
 
 - J'ai écrit les 7 pages et la 404 avec le même `<head>` (langue `fr`, titre et description propres à chaque page, favicon, lien vers `style.css`) et le même en-tête et pied de page.
@@ -16,6 +20,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - Fil d'Ariane dans un `nav` avec `aria-current="page"` sur la page en cours. Le menu est un `popover` (TP3), lui aussi avec `aria-current`.
 - Formulaires : chaque champ a son `label`, l'aide du courriel est reliée par `aria-describedby`, la recherche de la 404 a `role="search"`.
 - Difficulté : le validateur W3C a refusé un `required` sur le menu déroulant « Objet » du contact (sa première option ne peut pas être vide). Je l'ai retiré. Les 8 pages passent maintenant sans erreur.
+- Nos niveaux (ticket #2) : une `section` avec un `h2`, une liste `ul` de trois niveaux, et pour chacun un `h3` (le nom du niveau) et un `dl` (distance, dénivelé, durée, public). Le `dl` est la bonne balise pour des paires « terme : valeur ». Je réutilise les classes `etiquette`, `infos__ligne` et `infos__terme` des fiches ; les colonnes passent sur une seule à 200 % de zoom (`grid` avec `auto-fit`).
 - Il reste des avertissements « role list unnecessary » : je garde `role="list"` exprès, car Safari ne lit plus une liste comme une liste quand on enlève les puces en CSS.
 
 ## Le CSS
@@ -27,6 +32,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - Menu : fondu à l'ouverture avec `@starting-style` et `allow-discrete`, `display: flex` seulement dans `:popover-open` (piège du TP5), hamburger qui se transforme en croix, page bloquée derrière le menu ouvert.
 - Les animations de mouvement passent à 0 s avec `prefers-reduced-motion`.
 - Difficulté : à 200 % de zoom, certains boutons débordaient de l'écran à cause de `white-space: nowrap`. Je ne l'applique plus qu'à partir de 22,5em de large.
+- Grand écran : je garde la même page que sur mobile, sans media query pour l'ordinateur. Le contenu prend toute la largeur avec une marge de 24 px de chaque côté.
 
 ## Le défi de ma charte
 
@@ -47,6 +53,8 @@ Typographie fine : lettrine, titres équilibrés, césure.
 - Chaque image a `width` et `height` (pas de saut de mise en page) et `loading="lazy"`, sauf la première de la page.
 - Les polices sont en local, en woff2, et seulement les 4 graisses utilisées (77 Ko). Les deux de l'accueil sont préchargées.
 - Poids mesuré (HTML + CSS + polices + images) : accueil 301 Ko, sorties 373 Ko, fiches 233 et 243 Ko, club, contact, mentions et 404 environ 105 Ko.
+- Images sur grand écran : comme la page garde toute la largeur sur ordinateur, les photos de 640 px devenaient floues. J'ai réexporté les originaux du kit en 1280 px (`-1280.webp`) et les photos de galerie en 640 px (`-640.webp`), et ajouté `srcset` et `sizes` : le téléphone charge toujours la petite version, l'ordinateur la grande. Chaque fichier reste sous 150 Ko. Difficulté : la photo des étangs est très détaillée et pesait encore 196 Ko en 1280 px, je l'ai donc faite en 1024 px (138 Ko).
+- Vidéo du club : la vidéo Pexels faisait 160 Mo en 4K. Je l'ai convertie en 480 × 272 (elle est affichée sur 312 px) : elle pèse 2,2 Mo pour 34 s, sans son, avec `preload="metadata"` pour ne pas la charger avant le clic. Une première version en 640 × 360 pesait 15 Mo pour une image identique à l'écran.
 - Difficulté : une photo de la galerie faisait encore 159 Ko même compressée. Je l'ai recadrée en carré 304 × 304 comme dans la maquette, et elle est passée sous 30 Ko.
 
 ## Le JavaScript
@@ -67,3 +75,6 @@ Typographie fine : lettrine, titres équilibrés, césure.
 | 09/12 | J’ai demandé à l’IA comment bien nommer mes classes dans mon fichier HTML pour les utiliser dans mon fichier CSS.
 | 09/12 | ma aider pour les commande du fil d'ariane il a aussi verifier si j'avais bien mis les images dans les bonnes tailles
 | 09/12 | je lui est demander de trouve sur pexel une videéo en rapport avec mon theme 
+| 10/12 | j'ai repris le js du carrousel du tp je lui est demander de l'appliquer pour ma page il ma donné le code j'ai verifié derriere lui 
+| 10/12 | Pour la demande client il ma donner le code que j'ai verifier par la suite et corriger car il avait halluciner sur les 3 niveaux de difficulté 
+| 10/12 | je lui est demander de re exporter les images car elle etait de mauvaise qualités 
