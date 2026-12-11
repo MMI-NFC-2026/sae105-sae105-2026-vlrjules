@@ -7,6 +7,7 @@
   <meta name="description" content="Une boucle de 14 km sur la ligne de crête qui domine la vallée du Doubs, le dimanche 7 mars 2027. Niveau moyen.">
   <link rel="icon" href="assets/icons/logo-boussole.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="src/js/visionneuse.js" defer></script>
 </head>
 <body>
 
@@ -57,7 +58,7 @@
     </div>
 
     <figure class="fiche__figure">
-      <img class="fiche__image" src="medias/item-1-les-cretes-du-lomont.webp" srcset="medias/item-1-les-cretes-du-lomont.webp 640w, medias/item-1-les-cretes-du-lomont-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Une crête boisée, vue sur une vallée" width="640" height="424">
+      <button class="agrandir" type="button" data-full-img="medias/item-1-les-cretes-du-lomont-1280.webp" aria-label="Agrandir la photo : Une crête boisée, vue sur une vallée" aria-haspopup="dialog"><img class="fiche__image" src="medias/item-1-les-cretes-du-lomont.webp" srcset="medias/item-1-les-cretes-du-lomont.webp 640w, medias/item-1-les-cretes-du-lomont-1280.webp 1280w" sizes="calc(100vw - 48px)" alt="Une crête boisée, vue sur une vallée" width="640" height="424"></button>
       <figcaption class="fiche__legende">Sur la crête, à mi-parcours : la vallée du Doubs en contrebas.</figcaption>
     </figure>
 
@@ -109,8 +110,8 @@
     <section class="bloc">
       <h2 class="titre-2">En images</h2>
       <ul class="galerie" role="list">
-        <li><img class="galerie__image" src="medias/fiche-1-galerie-1.webp" srcset="medias/fiche-1-galerie-1.webp 304w, medias/fiche-1-galerie-1-640.webp 640w" sizes="50vw" alt="Un groupe de randonneurs sur un sentier forestier" width="304" height="304" loading="lazy"></li>
-        <li><img class="galerie__image" src="medias/fiche-1-galerie-2.webp" srcset="medias/fiche-1-galerie-2.webp 304w, medias/fiche-1-galerie-2-640.webp 640w" sizes="50vw" alt="Une pause pique-nique face à la vue" width="304" height="304" loading="lazy"></li>
+        <li><button class="agrandir" type="button" data-full-img="medias/fiche-1-galerie-1-640.webp" aria-label="Agrandir la photo : Un groupe de randonneurs sur un sentier forestier" aria-haspopup="dialog"><img class="galerie__image" src="medias/fiche-1-galerie-1.webp" srcset="medias/fiche-1-galerie-1.webp 304w, medias/fiche-1-galerie-1-640.webp 640w" sizes="50vw" alt="Un groupe de randonneurs sur un sentier forestier" width="304" height="304" loading="lazy"></button></li>
+        <li><button class="agrandir" type="button" data-full-img="medias/fiche-1-galerie-2-640.webp" aria-label="Agrandir la photo : Une pause pique-nique face à la vue" aria-haspopup="dialog"><img class="galerie__image" src="medias/fiche-1-galerie-2.webp" srcset="medias/fiche-1-galerie-2.webp 304w, medias/fiche-1-galerie-2-640.webp 640w" sizes="50vw" alt="Une pause pique-nique face à la vue" width="304" height="304" loading="lazy"></button></li>
       </ul>
     </section>
 
@@ -136,6 +137,19 @@
         </li>
       </ul>
     </section>
+    <dialog class="visionneuse" aria-label="Photo agrandie">
+      <figure class="visionneuse__figure">
+        <img class="visionneuse__image" src="medias/item-1-les-cretes-du-lomont-1280.webp" alt="" width="1280" height="853" loading="lazy">
+        <figcaption class="visionneuse__legende" hidden></figcaption>
+      </figure>
+      <button class="bouton-carrousel bouton-carrousel--precedent visionneuse__precedent" type="button" aria-label="Photo précédente">
+        <img src="assets/icons/fleche.svg" alt="" width="24" height="24">
+      </button>
+      <button class="bouton visionneuse__fermer" type="button" autofocus>Fermer</button>
+      <button class="bouton-carrousel visionneuse__suivant" type="button" aria-label="Photo suivante">
+        <img src="assets/icons/fleche.svg" alt="" width="24" height="24">
+      </button>
+    </dialog>
   </main>
 
   <footer class="pied">

@@ -12,6 +12,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - 10/12 : demande du client (ticket #2) : expliquer les trois niveaux sur la page des sorties. J'ai d'abord fait un composant « Carte niveau » dans Figma (étiquette du niveau, distance, dénivelé et durée côte à côte, puis le public), placé dans un bloc « Nos niveaux » entre le chapô et les filtres. Les chiffres sont sur une ligne pour être lus d'un coup d'œil, comme le demande le client. J'ai mis des espaces insécables entre les nombres et les unités pour qu'un « m » ne se retrouve pas seul sur une ligne.
 
 - 10/12 : dans la maquette, l'écran sorties n'avait que 3 cartes alors que la page en a 6 (CONTENU.md). J'ai ajouté les 3 dernières (belvédère de la Roche, balade nocturne, gorges du Doubs) avec leurs photos.
+- 11/12 : ticket #3, écran « cretes-du-lomont — photo agrandie » (état ouvert de la visionneuse) fait avec les composants existants (boutons du carrousel, Bouton, couleurs et espacements en variables), relié en prototype à la photo de la fiche.
 
 ## Le HTML
 
@@ -65,6 +66,8 @@ Typographie fine : lettrine, titres équilibrés, césure.
 - Accessibilité : la liste a `tabindex="0"` et le nom de son titre, pour qu'on puisse la faire défiler au clavier avec les flèches. Les boutons ont un `aria-label` et `aria-controls`. Avec `prefers-reduced-motion`, le défilement n'est plus animé.
 - Le script est chargé avec `defer`, seulement sur l'accueil.
 - Difficulté : mon premier test disait que le bouton « précédent » ne marchait pas. En fait, je lisais la position avant la fin du défilement doux ; en attendant la fin de l'animation, les deux boutons fonctionnent.
+- Ticket #3, visionneuse des photos (`src/js/visionneuse.js`, sur les deux fiches) : j'ai repris le TP5 Lightbox (`<dialog>`, `showModal()`, délégation d'événement avec `data-full-img`) et j'ai ajouté les boutons précédent, suivant et fermer, plus la légende quand la photo en a une. Chaque photo est dans un `<button>` pour s'ouvrir aussi au clavier. Le `<dialog>` gère seul la touche Échap et redonne le focus à la photo à la fermeture, donc on revient au même endroit de la fiche. La grande image a `loading="lazy"` pour n'être chargée qu'à l'ouverture.
+- Difficulté : au premier essai le focus allait sur « Photo précédente » ; j'ai mis `autofocus` sur « Fermer ».
 
 ## L’IA
 |date| | ce que j'ai demandé | ce qu'il a donnée | ce que j'ai corriger |
