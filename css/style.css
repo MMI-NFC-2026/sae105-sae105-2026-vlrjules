@@ -913,9 +913,13 @@ html:has(.visionneuse[open]) { overflow: hidden; }
 .pied__liens {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-12);
   padding-top: var(--espace-24);
   border-top: var(--trait-fin) solid var(--couleur-separateur-sur-sombre);
+}
+.pied__liens a {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
 }
 .pied__copyright {
   color: var(--couleur-accent-clair);

@@ -47,6 +47,7 @@ Typographie fine : lettrine, titres équilibrés, césure.
 ## L’accessibilité
 
 - Contraste des bordures : la bordure des cartes et le trait sous l'en-tête passent de 1,4:1 à plus de 3:1 (minimum demandé pour les bordures).
+- 11/12 : les liens du pied de page ne faisaient que 21 px de haut, sous les 44 px demandés pour les cibles tactiles. Je leur ai donné la hauteur de `--cible` (48 px) et j'ai enlevé l'écart entre eux, sur le site et dans le composant « Pied de page » de Figma.
 
 ## Le poids des pages
 
